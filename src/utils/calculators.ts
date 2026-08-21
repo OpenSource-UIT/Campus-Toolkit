@@ -32,9 +32,20 @@ export function calculateAttendance(
   // DELIBERATE STARTER BUG FOR WORKSHOP PR:
   // Missing check for totalClasses === 0.
   // When totalClasses is 0, (0 / 0) * 100 evaluates to NaN.
+    // Handle zero total classes to prevent NaN%
+  if (totalClasses === 0) {
+    return {
+      currentPercentage: 0,
+      formattedPercentage: '0.0%',
+      status: 'warning',
+      message: 'Please enter a valid number of total classes.',
+      classesNeeded: 0,
+      leewayClasses: 0,
+    };
+  }
+
   const currentPercentage = (presentClasses / totalClasses) * 100;
   const formattedPercentage = `${currentPercentage.toFixed(1)}%`;
-
   const targetRatio = targetPercentage / 100;
 
   if (currentPercentage >= targetPercentage) {
